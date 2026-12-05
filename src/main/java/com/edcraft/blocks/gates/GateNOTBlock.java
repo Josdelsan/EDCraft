@@ -1,21 +1,17 @@
 package com.edcraft.blocks.gates;
 
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
-
+import net.minecraft.world.level.block.state.BlockState;
 
 public class GateNOTBlock extends AbstractRedstoneLogicGateBlock {
 
-    public GateNOTBlock(Properties settings) {
-        super(settings);
-        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(POWERED, false));
+    public GateNOTBlock(Properties properties) {
+        super(properties);
     }
 
     @Override
-    protected int getInputSignal(Level world, BlockPos pos, BlockState state) {
-        return super.getInputSignal(world, pos, state) == 0 ? 15 : 0;
+    protected int getInputSignal(Level level, BlockPos pos, BlockState state) {
+        return super.getInputSignal(level, pos, state) == 0 ? 15 : 0;
     }
-
 }

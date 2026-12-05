@@ -1,6 +1,7 @@
 package com.edcraft.blocks.gates;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DiodeBlock;
 import net.minecraft.world.level.block.Block;
@@ -9,8 +10,9 @@ import net.minecraft.world.level.block.state.StateDefinition;
 
 public abstract class AbstractRedstoneLogicGateBlock extends DiodeBlock {
 
-    protected AbstractRedstoneLogicGateBlock(Properties settings) {
-        super(settings);
+    protected AbstractRedstoneLogicGateBlock(Properties properties) {
+        super(properties);
+        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(POWERED, false));
     }
 
     @Override
