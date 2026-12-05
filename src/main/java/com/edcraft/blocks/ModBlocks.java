@@ -16,7 +16,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.PushReaction;
 
 public class ModBlocks {
 
@@ -27,7 +29,7 @@ public class ModBlocks {
     public static Block register(Function<BlockBehaviour.Properties, Block> factory, String name, boolean shouldRegisterItem) {
         Identifier id = Identifier.fromNamespaceAndPath(EDCraft.MOD_ID, name);
         ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
-        Block block = factory.apply(BlockBehaviour.Properties.of().setId(blockKey));
+        Block block = factory.apply(gateProperties().setId(blockKey));
 
         if (shouldRegisterItem) {
             ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id);
@@ -36,6 +38,14 @@ public class ModBlocks {
         }
 
         return Registry.register(BuiltInRegistries.BLOCK, blockKey, block);
+    }
+
+    // Same physical behaviour as the vanilla repeater: pistons break it instead of moving it.
+    private static BlockBehaviour.Properties gateProperties() {
+        return BlockBehaviour.Properties.of()
+                .instabreak()
+                .sound(SoundType.STONE)
+                .pushReaction(PushReaction.POPPED);
     }
 
     /*

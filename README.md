@@ -24,7 +24,7 @@ The isolated VSCodium instance needs `redhat.java` and optionally `vscjava.vscod
 ### Tests
 
 ```bash
-./dev test          # In-game truth tables and signal direction for every gate/orientation, plus block drops
+./dev test          # In-game truth tables and signal direction for every gate/orientation, plus drops, pistons and placement
 ./dev client-test   # Automated graphical client/world smoke test and screenshot
 ./dev server        # Dedicated server, separate from the client instance
 ```

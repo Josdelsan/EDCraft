@@ -10,6 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DiodeBlock;
+import net.minecraft.world.level.block.DirectionalBlock;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -54,6 +55,73 @@ public class GateGameTest {
     @GameTest
     public void notDropsItself(GameTestHelper context) {
         checkDrop(context, ModBlocks.GATE_NOT);
+    }
+
+    @GameTest
+    public void pistonPopsAndGate(GameTestHelper context) {
+        checkPistonPush(context, ModBlocks.GATE_AND);
+    }
+
+    @GameTest
+    public void pistonPopsOrGate(GameTestHelper context) {
+        checkPistonPush(context, ModBlocks.GATE_OR);
+    }
+
+    @GameTest
+    public void pistonPopsXorGate(GameTestHelper context) {
+        checkPistonPush(context, ModBlocks.GATE_XOR);
+    }
+
+    @GameTest
+    public void pistonPopsNotGate(GameTestHelper context) {
+        checkPistonPush(context, ModBlocks.GATE_NOT);
+    }
+
+    // The tests below place gates without a player, so setPlacedBy is never called.
+
+    @GameTest
+    public void notGateWithoutInputTurnsOnWhenPlaced(GameTestHelper context) {
+        context.setBlock(GATE.below(), Blocks.STONE);
+        context.setBlock(GATE, ModBlocks.GATE_NOT);
+        checkPowered(context, true);
+    }
+
+    @GameTest
+    public void notGateWithInputStaysOffWhenPlaced(GameTestHelper context) {
+        context.setBlock(GATE.below(), Blocks.STONE);
+        context.setBlock(GATE.relative(Direction.NORTH), Blocks.REDSTONE_BLOCK);
+        context.setBlock(GATE, ModBlocks.GATE_NOT);
+        checkPowered(context, false);
+    }
+
+    @GameTest
+    public void andGateWithExistingInputsTurnsOnWhenPlaced(GameTestHelper context) {
+        context.setBlock(GATE.below(), Blocks.STONE);
+        context.setBlock(GATE.relative(Direction.EAST), Blocks.REDSTONE_BLOCK);
+        context.setBlock(GATE.relative(Direction.WEST), Blocks.REDSTONE_BLOCK);
+        context.setBlock(GATE, ModBlocks.GATE_AND);
+        checkPowered(context, true);
+    }
+
+    private void checkPowered(GameTestHelper context, boolean expected) {
+        context.startSequence().thenIdle(4)
+                .thenExecute(() -> context.assertBlockProperty(GATE, DiodeBlock.POWERED, expected))
+                .thenSucceed();
+    }
+
+    private void checkPistonPush(GameTestHelper context, Block gate) {
+        BlockPos piston = GATE.west();
+        context.setBlock(GATE.below(), Blocks.STONE);
+        context.setBlock(GATE.east().below(), Blocks.STONE);
+        context.setBlock(GATE, gate);
+        context.setBlock(piston, Blocks.PISTON.defaultBlockState().setValue(DirectionalBlock.FACING, Direction.EAST));
+        context.setBlock(piston.west(), Blocks.REDSTONE_BLOCK);
+        // Like a repeater, the gate must break into its item instead of being carried.
+        context.startSequence().thenIdle(10).thenExecute(() -> {
+            context.assertBlockPresent(Blocks.PISTON_HEAD, GATE);
+            context.assertBlockNotPresent(gate, GATE.east());
+            context.assertItemEntityCountIs(gate.asItem(), GATE, 3.0, 1);
+        }).thenSucceed();
     }
 
     private void checkDrop(GameTestHelper context, Block gate) {
