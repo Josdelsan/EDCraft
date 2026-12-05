@@ -54,5 +54,5 @@ These are features that will be added before the first release. Their order migh
 - [x] Add basic logic gate blocks (NOT, AND, OR, XOR).
 - [ ] Add simple bistable blocks (D, T, JK, RS).
 - [ ] Allow bistable blocks to change tick delay.
-- [ ] Refactor gates visual appearance.
+- [x] Refactor gates visual appearance.
 - [ ] Add crafting recipes for all blocks.

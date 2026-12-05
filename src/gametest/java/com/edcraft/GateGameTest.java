@@ -1,6 +1,7 @@
 package com.edcraft;
 
 import com.edcraft.blocks.ModBlocks;
+import com.edcraft.blocks.gates.AbstractTwoInputGateBlock;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -103,6 +104,57 @@ public class GateGameTest {
         checkPowered(context, true);
     }
 
+    @GameTest
+    public void notGateTurnsOffWhenInputArrivesRightAfterPlacing(GameTestHelper context) {
+        context.setBlock(GATE.below(), Blocks.STONE);
+        context.setBlock(GATE, ModBlocks.GATE_NOT);
+        // Same game tick: the gate's first scheduled tick is still pending.
+        context.setBlock(GATE.relative(Direction.NORTH), Blocks.REDSTONE_BLOCK);
+        checkPowered(context, false);
+    }
+
+    @GameTest
+    public void notGateTurnsOffWhenInputArrivesOneTickLater(GameTestHelper context) {
+        context.setBlock(GATE.below(), Blocks.STONE);
+        context.setBlock(GATE, ModBlocks.GATE_NOT);
+        context.startSequence().thenIdle(1)
+                .thenExecute(() -> context.setBlock(GATE.relative(Direction.NORTH), Blocks.REDSTONE_BLOCK))
+                .thenIdle(4)
+                .thenExecute(() -> context.assertBlockProperty(GATE, DiodeBlock.POWERED, false))
+                .thenSucceed();
+    }
+
+    @GameTest
+    public void notGateTurnsOffWhenWireInputArrivesAfterPlacing(GameTestHelper context) {
+        BlockPos wire = GATE.north();
+        context.setBlock(GATE.below(), Blocks.STONE);
+        context.setBlock(wire.below(), Blocks.STONE);
+        context.setBlock(GATE, ModBlocks.GATE_NOT);
+        context.setBlock(wire, Blocks.REDSTONE_WIRE);
+        context.setBlock(wire.north(), Blocks.REDSTONE_BLOCK);
+        checkPowered(context, false);
+    }
+
+    @GameTest
+    public void inputTorchesFollowRedstoneWire(GameTestHelper context) {
+        BlockPos wire = GATE.east();
+        BlockPos source = wire.east();
+        context.setBlock(GATE.below(), Blocks.STONE);
+        context.setBlock(wire.below(), Blocks.STONE);
+        context.setBlock(GATE, ModBlocks.GATE_OR);
+        context.setBlock(wire, Blocks.REDSTONE_WIRE);
+        context.setBlock(source, Blocks.REDSTONE_BLOCK);
+        // A gate facing north has its left input to the east.
+        context.startSequence().thenIdle(4).thenExecute(() -> {
+            context.assertBlockProperty(GATE, AbstractTwoInputGateBlock.LEFT_INPUT, true);
+            context.assertBlockProperty(GATE, AbstractTwoInputGateBlock.RIGHT_INPUT, false);
+            context.setBlock(source, Blocks.AIR);
+        }).thenIdle(4).thenExecute(() -> {
+            context.assertBlockProperty(GATE, AbstractTwoInputGateBlock.LEFT_INPUT, false);
+            context.assertBlockProperty(GATE, DiodeBlock.POWERED, false);
+        }).thenSucceed();
+    }
+
     private void checkPowered(GameTestHelper context, boolean expected) {
         context.startSequence().thenIdle(4)
                 .thenExecute(() -> context.assertBlockProperty(GATE, DiodeBlock.POWERED, expected))
@@ -162,6 +214,11 @@ public class GateGameTest {
                 }).thenIdle(4).thenExecute(() -> {
                     context.assertBlockPresent(gate, GATE);
                     context.assertBlockProperty(GATE, DiodeBlock.POWERED, expected[combination]);
+                    if (!unary) {
+                        // The input torches must follow each side, even while the output stays the same.
+                        context.assertBlockProperty(GATE, AbstractTwoInputGateBlock.LEFT_INPUT, (combination & 1) != 0);
+                        context.assertBlockProperty(GATE, AbstractTwoInputGateBlock.RIGHT_INPUT, (combination & 2) != 0);
+                    }
                     BlockPos absolute = context.absolutePos(GATE);
                     BlockState state = context.getBlockState(GATE);
                     for (Direction direction : Direction.values()) {

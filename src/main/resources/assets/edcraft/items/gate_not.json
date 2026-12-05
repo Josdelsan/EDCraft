@@ -1,6 +1,19 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "edcraft:item/gate_not"
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "edcraft:item/gate_not"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "edcraft:block/torch/input_back_off"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "edcraft:block/torch/output_off"
+      }
+    ]
   }
 }
