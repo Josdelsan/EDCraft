@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "edcraft-test",
+  "version": "1.0.0",
+  "name": "EDCraft Tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": ["com.edcraft.GateGameTest"],
+    "fabric-client-gametest": ["com.edcraft.EDCraftClientGameTest"]
+  },
+  "depends": {
+    "edcraft": "*"
+  }
+}

@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "edcraft",
+	"version": "${version}",
+	"name": "EDCraft",
+	"description": "Electronic Digital Circuits in Minecraft. Create your own circuits and automate your world while learning about digital electronics.",
+	"authors": [
+		"Josdelsan"
+	],
+	"contact": {
+		"homepage": "https://github.com/Josdelsan",
+		"sources": "https://github.com/Josdelsan"
+	},
+	"license": "MIT",
+	"icon": "assets/edcraft/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.edcraft.EDCraft"
+		],
+		"client": [
+			"com.edcraft.EDCraftClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

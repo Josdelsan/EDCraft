@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Keep the development toolchain independent of system Java and Prism Launcher.
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT"
+export MISE_DATA_DIR="$ROOT/.dev/mise-data"
+export MISE_CONFIG_DIR="$ROOT/.dev/mise-config"
+export MISE_CACHE_DIR="$ROOT/.dev/mise-cache"
+export MISE_STATE_DIR="$ROOT/.dev/mise-state"
+export MISE_TMP_DIR="$ROOT/.dev/mise-tmp"
+export GRADLE_USER_HOME="$ROOT/.dev/gradle-home"
+export PATH="$ROOT/.dev/bin:$PATH"
+MISE="$ROOT/.dev/bin/mise"
+
+command="${1:-help}"
+if (($#)); then shift; fi
+
+if [[ "$command" == setup ]]; then
+    if [[ ! -x "$MISE" ]]; then
+        mkdir -p "$ROOT/.dev/bin" "$MISE_TMP_DIR"
+        curl -fsSL https://mise.run -o "$ROOT/.dev/mise-install.sh"
+        TMPDIR="$MISE_TMP_DIR" MISE_INSTALL_PATH="$MISE" MISE_INSTALL_HELP=0 sh "$ROOT/.dev/mise-install.sh"
+    fi
+    "$MISE" trust "$ROOT/mise.toml"
+    exec "$MISE" install
+fi
+
+if [[ "$command" == help ]]; then
+    cat <<'HELP'
+Usage: ./dev <command> [arguments]
+  setup           Install project-local mise and the pinned Java JDK
+  build           Compile, test, and package the mod
+  test            Run server-side in-game gate tests
+  client-test     Run the automated client/world smoke test
+  client          Launch a development client (run/client)
+  server          Launch a development server (run/server; EULA required)
+  code            Open isolated VSCodium with the selected JDK
+  mise <args>     Run mise with project-local storage
+  <Gradle task>   Run any other Gradle task, e.g. genSources or --stop
+HELP
+    exit 0
+fi
+
+if [[ ! -x "$MISE" ]]; then
+    echo 'Run ./dev setup first.' >&2
+    exit 1
+fi
+
+case "$command" in
+    mise) exec "$MISE" "$@" ;;
+    code)
+        exec "$MISE" exec -- codium --new-window \
+            --user-data-dir "$ROOT/.dev/codium-user-data" \
+            --extensions-dir "$ROOT/.dev/codium-extensions" "$ROOT" "$@"
+        ;;
+    client) command=runClient ;;
+    test) command=runGameTest ;;
+    client-test) command=runClientGameTest ;;
+    server) command=runServer ;;
+esac
+exec "$MISE" exec -- bash "$ROOT/gradlew" "$command" "$@"

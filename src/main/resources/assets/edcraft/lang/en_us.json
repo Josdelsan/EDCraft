@@ -1,0 +1,7 @@
+{
+  "itemGroup.edcraft": "EDCraft",
+  "block.edcraft.gate_not": "NOT Gate",
+  "block.edcraft.gate_and": "AND Gate",
+  "block.edcraft.gate_or": "OR Gate",
+  "block.edcraft.gate_xor": "XOR Gate"
+}

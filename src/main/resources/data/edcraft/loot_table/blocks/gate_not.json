@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": { "type": "minecraft:survives_explosion" },
+      "entries": [
+        { "type": "minecraft:item", "name": "edcraft:gate_not" }
+      ]
+    }
+  ],
+  "random_sequence": "edcraft:blocks/gate_not"
+}
