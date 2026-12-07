@@ -1,0 +1,399 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "edcraft:block/cube/base"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "clock": "false"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/back_port_c_off"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "clock": "true"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/back_port_c_on"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "input": "false"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/left_port_j_off"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "input": "true"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/left_port_j_on"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "right_input": "false"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/right_port_k_off"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "right_input": "true"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/right_port_k_on"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/front_port_q_off"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/front_port_q_on"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/top_top_jk_off"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/top_top_jk_on"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "clock": "false"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/back_port_c_off",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "clock": "true"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/back_port_c_on",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "input": "false"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/left_port_j_off",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "input": "true"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/left_port_j_on",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "right_input": "false"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/right_port_k_off",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "right_input": "true"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/right_port_k_on",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/front_port_q_off",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/front_port_q_on",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/top_top_jk_off",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/top_top_jk_on",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "clock": "false"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/back_port_c_off",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "clock": "true"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/back_port_c_on",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "input": "false"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/left_port_j_off",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "input": "true"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/left_port_j_on",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "right_input": "false"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/right_port_k_off",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "right_input": "true"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/right_port_k_on",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/front_port_q_off",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/front_port_q_on",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/top_top_jk_off",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/top_top_jk_on",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "clock": "false"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/back_port_c_off",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "clock": "true"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/back_port_c_on",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "input": "false"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/left_port_j_off",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "input": "true"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/left_port_j_on",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "right_input": "false"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/right_port_k_off",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "right_input": "true"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/right_port_k_on",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/front_port_q_off",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/front_port_q_on",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "powered": "false"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/top_top_jk_off",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "powered": "true"
+      },
+      "apply": {
+        "model": "edcraft:block/cube/top_top_jk_on",
+        "y": 270
+      }
+    }
+  ]
+}

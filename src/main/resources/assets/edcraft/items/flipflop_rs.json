@@ -1,0 +1,31 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "edcraft:block/cube/base"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "edcraft:block/cube/back_port_c_off"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "edcraft:block/cube/left_port_s_off"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "edcraft:block/cube/right_port_r_off"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "edcraft:block/cube/front_port_q_off"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "edcraft:block/cube/top_top_rs_off"
+      }
+    ]
+  }
+}

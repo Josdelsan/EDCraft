@@ -1,0 +1,19 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "edcraft:block/cube/base"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "edcraft:block/cube/front_port_q_off"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "edcraft:block/cube/top_top_clock_20_off"
+      }
+    ]
+  }
+}

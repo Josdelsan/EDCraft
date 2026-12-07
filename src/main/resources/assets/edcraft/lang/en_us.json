@@ -3,5 +3,11 @@
   "block.edcraft.gate_not": "NOT Gate",
   "block.edcraft.gate_and": "AND Gate",
   "block.edcraft.gate_or": "OR Gate",
-  "block.edcraft.gate_xor": "XOR Gate"
+  "block.edcraft.gate_xor": "XOR Gate",
+  "block.edcraft.flipflop_d": "D Flip-Flop",
+  "block.edcraft.flipflop_t": "T Flip-Flop",
+  "block.edcraft.flipflop_jk": "JK Flip-Flop",
+  "block.edcraft.flipflop_rs": "RS Flip-Flop",
+  "block.edcraft.clock": "Clock",
+  "message.edcraft.clock_speed": "Clock: toggles every %s game ticks"
 }

@@ -28,6 +28,11 @@ public class ModItemsGroup {
             itemGroup.accept(ModBlocks.GATE_AND.asItem());
             itemGroup.accept(ModBlocks.GATE_OR.asItem());
             itemGroup.accept(ModBlocks.GATE_XOR.asItem());
+            itemGroup.accept(ModBlocks.FLIPFLOP_D.asItem());
+            itemGroup.accept(ModBlocks.FLIPFLOP_T.asItem());
+            itemGroup.accept(ModBlocks.FLIPFLOP_JK.asItem());
+            itemGroup.accept(ModBlocks.FLIPFLOP_RS.asItem());
+            itemGroup.accept(ModBlocks.CLOCK.asItem());
         });
     }
 

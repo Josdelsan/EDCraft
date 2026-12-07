@@ -24,7 +24,7 @@ The isolated VSCodium instance needs `redhat.java` and optionally `vscjava.vscod
 ### Tests
 
 ```bash
-./dev test          # In-game truth tables and signal direction for every gate/orientation, plus drops, pistons and placement
+./dev test          # In-game tests for gates (truth tables, signal direction, drops, pistons, placement), flip-flops and clock
 ./dev client-test   # Automated graphical client/world smoke test and screenshot
 ./dev server        # Dedicated server, separate from the client instance
 ```
@@ -52,7 +52,7 @@ EDCraft is released under the [MIT License](LICENSE).
 These are features that will be added before the first release. Their order might change (visual changes are prone to be done in a different order).
 
 - [x] Add basic logic gate blocks (NOT, AND, OR, XOR).
-- [ ] Add simple bistable blocks (D, T, JK, RS).
+- [x] Add simple bistable blocks (D, T, JK, RS).
 - [ ] Allow bistable blocks to change tick delay.
 - [x] Refactor gates visual appearance.
 - [ ] Add crafting recipes for all blocks.

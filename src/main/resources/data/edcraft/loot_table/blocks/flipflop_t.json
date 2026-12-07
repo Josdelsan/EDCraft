@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "edcraft:flipflop_t"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "edcraft:blocks/flipflop_t"
+}

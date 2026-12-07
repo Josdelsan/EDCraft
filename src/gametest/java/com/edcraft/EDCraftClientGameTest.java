@@ -53,6 +53,21 @@ public class EDCraftClientGameTest implements FabricClientGameTest {
                 singleplayer.getServer().runCommand("give @a edcraft:gate_" + gate);
             }
             takeScreenshot(context, singleplayer, "tp @a 0.5 4 -2.5 0 35", 4, "edcraft-gate-items");
+
+            // Clock, D flip-flop storing a 1, T, JK (J on) and RS flip-flops, seen from the inputs and from the outputs.
+            singleplayer.getServer().runCommand("gamemode spectator @a");
+            singleplayer.getServer().runCommand("fill 19 3 -4 30 3 5 minecraft:smooth_quartz");
+            singleplayer.getServer().runCommand("setblock 21 4 0 edcraft:clock");
+            singleplayer.getServer().runCommand("setblock 24 4 0 edcraft:flipflop_d");
+            singleplayer.getServer().runCommand("setblock 25 4 0 minecraft:redstone_block");
+            singleplayer.getServer().runCommand("setblock 24 4 -1 minecraft:redstone_block");
+            singleplayer.getServer().runCommand("setblock 27 4 0 edcraft:flipflop_t");
+            singleplayer.getServer().runCommand("setblock 24 4 2 edcraft:flipflop_jk");
+            singleplayer.getServer().runCommand("setblock 25 4 2 minecraft:redstone_block");
+            singleplayer.getServer().runCommand("setblock 27 4 2 edcraft:flipflop_rs");
+            takeScreenshot(context, singleplayer, "tp @a 28 5.5 -4 41 24", 5.5, "edcraft-sequential-inputs");
+            takeScreenshot(context, singleplayer, "tp @a 21 5.5 4.5 -139 24", 5.5, "edcraft-sequential-outputs");
+            takeScreenshot(context, singleplayer, "tp @a 24.5 7 0.5 0 90", 7, "edcraft-sequential-tops");
         }
     }
 

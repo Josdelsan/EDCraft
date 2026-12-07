@@ -1,0 +1,102 @@
+package com.edcraft.blocks.sequential;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.redstone.Orientation;
+
+/**
+ * A flip-flop clocked from its back (the FACING side), triggered by rising edges, with its data input
+ * on the left, as seen by a player looking from the clock towards the output.
+ * The new value is stored as soon as the edge arrives, but the output changes on a later tick.
+ * This way, chained flip-flops sharing a clock all read their inputs before any output changes.
+ */
+public abstract class AbstractFlipFlopBlock extends AbstractCubeOutputBlock {
+
+    public static final BooleanProperty CLOCK = BooleanProperty.create("clock");
+    public static final BooleanProperty INPUT = BooleanProperty.create("input");
+    public static final BooleanProperty STORED = BooleanProperty.create("stored");
+
+    protected AbstractFlipFlopBlock(Properties properties) {
+        super(properties);
+        this.registerDefaultState(this.defaultBlockState().setValue(CLOCK, false)
+                .setValue(INPUT, false).setValue(STORED, false));
+    }
+
+    /** The value to store on a rising edge, given the inputs read at that moment. */
+    protected abstract boolean nextValue(BlockState state);
+
+    protected BlockState readInputs(Level level, BlockPos pos, BlockState state) {
+        Direction facing = state.getValue(FACING);
+        return state
+                .setValue(CLOCK, hasSignal(level, pos, facing))
+                .setValue(INPUT, hasSignal(level, pos, facing.getClockWise()));
+    }
+
+    protected static boolean hasSignal(Level level, BlockPos pos, Direction side) {
+        return level.getSignal(pos.relative(side), side) > 0;
+    }
+
+    @Override
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, Orientation orientation,
+            boolean movedByPiston) {
+        BlockState current = readInputs(level, pos, state);
+        if (current.getValue(CLOCK) && !state.getValue(CLOCK)) {
+            current = current.setValue(STORED, nextValue(current));
+        }
+        if (current != state) {
+            level.setBlock(pos, current, Block.UPDATE_CLIENTS);
+        }
+        scheduleOutput(level, pos, current);
+    }
+
+    // A clock that is already on when the block appears is not an edge.
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        if (oldState.is(this)) {
+            return;
+        }
+        BlockState current = readInputs(level, pos, state);
+        if (current != state) {
+            level.setBlock(pos, current, Block.UPDATE_CLIENTS);
+        }
+        if (current.getValue(POWERED)) {
+            updateNeighborsInFront(level, pos, current);
+        }
+        scheduleOutput(level, pos, current);
+    }
+
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (state.getValue(POWERED) != state.getValue(STORED)) {
+            setOutput(level, pos, state, state.getValue(STORED));
+        }
+    }
+
+    @Override
+    protected boolean shouldRedstoneWireConnectTo(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        Direction facing = state.getValue(FACING);
+        return super.shouldRedstoneWireConnectTo(state, level, pos, direction)
+                || direction == facing.getOpposite()
+                || direction == facing.getCounterClockWise();
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(CLOCK, INPUT, STORED);
+    }
+
+    private void scheduleOutput(Level level, BlockPos pos, BlockState state) {
+        if (state.getValue(POWERED) != state.getValue(STORED)) {
+            level.scheduleTick(pos, this, 0);
+        }
+    }
+}
