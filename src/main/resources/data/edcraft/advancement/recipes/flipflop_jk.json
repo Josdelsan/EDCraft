@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_clock": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "edcraft:clock"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": "edcraft:flipflop_jk"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_clock"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "edcraft:flipflop_jk"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "S": "minecraft:stone",
+    "T": "minecraft:redstone_torch"
+  },
+  "pattern": [
+    " T ",
+    "SSS"
+  ],
+  "result": {
+    "id": "edcraft:gate_not"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": "edcraft:clock",
+    "S": "minecraft:stone",
+    "T": "minecraft:redstone_torch"
+  },
+  "pattern": [
+    "STS",
+    "TCS",
+    "STS"
+  ],
+  "result": {
+    "id": "edcraft:flipflop_t"
+  }
+}

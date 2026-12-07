@@ -14,7 +14,7 @@ From a Bash terminal on Linux:
 ./dev setup       # Install project-local mise and the pinned Temurin JDK
 ./dev build       # Build the JAR and run server-side game tests
 ./dev client      # Launch Minecraft with EDCraft
-./dev code        # Open isolated VSCodium with the development JDK
+./dev code
 ```
 
 `dev` keeps mise, Java, Gradle downloads, and editor state under ignored `.dev/`, without changing shell startup files or system Java. The game uses `run/client`; a local server uses `run/server`. Neither uses Prism Launcher data. Build artifacts are in `build/libs/`.
@@ -24,7 +24,7 @@ The isolated VSCodium instance needs `redhat.java` and optionally `vscjava.vscod
 ### Tests
 
 ```bash
-./dev test          # In-game tests for gates (truth tables, signal direction, drops, pistons, placement), flip-flops and clock
+./dev test          # In-game tests for gates (truth tables, signal direction, drops, pistons, placement), flip-flops, clock and crafting recipes
 ./dev client-test   # Automated graphical client/world smoke test and screenshot
 ./dev server        # Dedicated server, separate from the client instance
 ```
@@ -46,13 +46,3 @@ This mod is created using the [Fabric](https://fabricmc.net/) modding toolchain.
 ## License
 
 EDCraft is released under the [MIT License](LICENSE).
-
-## Roadmap
-
-These are features that will be added before the first release. Their order might change (visual changes are prone to be done in a different order).
-
-- [x] Add basic logic gate blocks (NOT, AND, OR, XOR).
-- [x] Add simple bistable blocks (D, T, JK, RS).
-- [ ] Allow bistable blocks to change tick delay.
-- [x] Refactor gates visual appearance.
-- [ ] Add crafting recipes for all blocks.

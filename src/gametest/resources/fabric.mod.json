@@ -5,7 +5,7 @@
   "name": "EDCraft Tests",
   "environment": "*",
   "entrypoints": {
-    "fabric-gametest": ["com.edcraft.GateGameTest", "com.edcraft.SequentialGameTest"],
+    "fabric-gametest": ["com.edcraft.GateGameTest", "com.edcraft.SequentialGameTest", "com.edcraft.RecipeGameTest"],
     "fabric-client-gametest": ["com.edcraft.EDCraftClientGameTest"]
   },
   "depends": {

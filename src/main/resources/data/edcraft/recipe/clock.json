@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "R": "minecraft:redstone",
+    "S": "minecraft:stone"
+  },
+  "pattern": [
+    "SRS",
+    "RAR",
+    "SRS"
+  ],
+  "result": {
+    "id": "edcraft:clock"
+  }
+}
