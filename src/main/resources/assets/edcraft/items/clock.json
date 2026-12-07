@@ -8,7 +8,7 @@
       },
       {
         "type": "minecraft:model",
-        "model": "edcraft:block/cube/front_port_q_off"
+        "model": "edcraft:block/cube/clock_sides_off"
       },
       {
         "type": "minecraft:model",

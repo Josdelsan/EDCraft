@@ -194,6 +194,32 @@ public class SequentialGameTest {
     }
 
     @GameTest(maxTicks = 100)
+    public void clockPowersThroughBlocksOnEveryFace(GameTestHelper context) {
+        BlockPos center = new BlockPos(3, 4, 3);
+        for (Direction side : Direction.values()) {
+            context.setBlock(center.relative(side), Blocks.STONE);
+            context.setBlock(center.relative(side, 2), Blocks.REDSTONE_LAMP);
+        }
+        // Half period of 20 ticks: on from tick 20 to 40, off until 60, then on again.
+        context.setBlock(center, ModBlocks.CLOCK);
+        context.startSequence()
+                .thenIdle(30).thenExecute(() -> assertLamps(context, center, true))
+                .thenIdle(20).thenExecute(() -> assertLamps(context, center, false))
+                .thenIdle(20).thenExecute(() -> {
+                    assertLamps(context, center, true);
+                    context.setBlock(center, Blocks.AIR);
+                })
+                .thenIdle(8).thenExecute(() -> assertLamps(context, center, false))
+                .thenSucceed();
+    }
+
+    private static void assertLamps(GameTestHelper context, BlockPos center, boolean lit) {
+        for (Direction side : Direction.values()) {
+            context.assertBlockProperty(center.relative(side, 2), RedstoneLampBlock.LIT, lit);
+        }
+    }
+
+    @GameTest(maxTicks = 100)
     public void clockKeepsEverySpeed(GameTestHelper context) {
         int speeds = ClockBlock.SPEED.getPossibleValues().size();
         List<List<Long>> changes = new ArrayList<>();

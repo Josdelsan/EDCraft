@@ -4,34 +4,45 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.redstone.ExperimentalRedstoneUtils;
 import net.minecraft.world.level.redstone.Orientation;
 
 /**
- * A flip-flop clocked from its back (the FACING side), triggered by rising edges, with its data input
+ * A full cube holding one bit, with its output on the face opposite to FACING, as in the gates.
+ * It is clocked from its back (the FACING side), triggered by rising edges, with its data input
  * on the left, as seen by a player looking from the clock towards the output.
  * The new value is stored as soon as the edge arrives, but the output changes on a later tick.
  * This way, chained flip-flops sharing a clock all read their inputs before any output changes.
  */
-public abstract class AbstractFlipFlopBlock extends AbstractCubeOutputBlock {
+public abstract class AbstractFlipFlopBlock extends HorizontalDirectionalBlock {
 
+    public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     public static final BooleanProperty CLOCK = BooleanProperty.create("clock");
     public static final BooleanProperty INPUT = BooleanProperty.create("input");
     public static final BooleanProperty STORED = BooleanProperty.create("stored");
 
     protected AbstractFlipFlopBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.defaultBlockState().setValue(CLOCK, false)
-                .setValue(INPUT, false).setValue(STORED, false));
+        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH)
+                .setValue(POWERED, false).setValue(CLOCK, false).setValue(INPUT, false).setValue(STORED, false));
     }
 
     /** The value to store on a rising edge, given the inputs read at that moment. */
     protected abstract boolean nextValue(BlockState state);
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+    }
 
     protected BlockState readInputs(Level level, BlockPos pos, BlockState state) {
         Direction facing = state.getValue(FACING);
@@ -76,22 +87,56 @@ public abstract class AbstractFlipFlopBlock extends AbstractCubeOutputBlock {
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (state.getValue(POWERED) != state.getValue(STORED)) {
-            setOutput(level, pos, state, state.getValue(STORED));
+            level.setBlock(pos, state.setValue(POWERED, state.getValue(STORED)), Block.UPDATE_CLIENTS);
+            updateNeighborsInFront(level, pos, state);
         }
     }
 
     @Override
+    protected boolean isSignalSource(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int ownSignal(BlockState state, BlockGetter level, BlockPos pos) {
+        return state.getValue(POWERED) ? 15 : 0;
+    }
+
+    @Override
+    protected int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return state.getValue(FACING) == direction ? ownSignal(state, level, pos) : 0;
+    }
+
+    @Override
+    protected int getDirectSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return state.getSignal(level, pos, direction);
+    }
+
+    // The direction points from the wire to this block, so FACING means a wire at the output.
+    @Override
     protected boolean shouldRedstoneWireConnectTo(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
         Direction facing = state.getValue(FACING);
-        return super.shouldRedstoneWireConnectTo(state, level, pos, direction)
+        return direction == facing
                 || direction == facing.getOpposite()
                 || direction == facing.getCounterClockWise();
     }
 
     @Override
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        updateNeighborsInFront(level, pos, state);
+    }
+
+    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        super.createBlockStateDefinition(builder);
-        builder.add(CLOCK, INPUT, STORED);
+        builder.add(FACING, POWERED, CLOCK, INPUT, STORED);
+    }
+
+    private void updateNeighborsInFront(Level level, BlockPos pos, BlockState state) {
+        Direction facing = state.getValue(FACING);
+        BlockPos front = pos.relative(facing.getOpposite());
+        Orientation orientation = ExperimentalRedstoneUtils.initialOrientation(level, facing.getOpposite(), Direction.UP);
+        level.neighborChanged(front, this, orientation);
+        level.updateNeighborsAtExceptFromFacing(front, this, facing, orientation);
     }
 
     private void scheduleOutput(Level level, BlockPos pos, BlockState state) {

@@ -1,20 +1,31 @@
 package com.edcraft.blocks.sequential;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
-/** A square wave generator. Right click to change how many game ticks it stays on and off. */
-public class ClockBlock extends AbstractCubeOutputBlock {
+/**
+ * A square wave generator that powers all six faces. Right click to change how many game ticks it
+ * stays on and off. FACING only turns the number on top towards the player who places it.
+ */
+public class ClockBlock extends HorizontalDirectionalBlock {
+
+    public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
     private static final int[] HALF_PERIODS = {1, 2, 4, 10, 20};
 
@@ -23,7 +34,13 @@ public class ClockBlock extends AbstractCubeOutputBlock {
 
     public ClockBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.defaultBlockState().setValue(SPEED, HALF_PERIODS.length - 1));
+        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH)
+                .setValue(POWERED, false).setValue(SPEED, HALF_PERIODS.length - 1));
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
     }
 
     public static int halfPeriod(BlockState state) {
@@ -36,7 +53,7 @@ public class ClockBlock extends AbstractCubeOutputBlock {
             return;
         }
         if (state.getValue(POWERED)) {
-            updateNeighborsInFront(level, pos, state);
+            updateSurroundings(level, pos);
         }
         level.scheduleTick(pos, this, halfPeriod(state));
     }
@@ -44,7 +61,38 @@ public class ClockBlock extends AbstractCubeOutputBlock {
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         level.scheduleTick(pos, this, halfPeriod(state));
-        setOutput(level, pos, state, !state.getValue(POWERED));
+        level.setBlock(pos, state.cycle(POWERED), Block.UPDATE_ALL);
+        updateSurroundings(level, pos);
+    }
+
+    @Override
+    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
+        updateSurroundings(level, pos);
+    }
+
+    @Override
+    protected boolean isSignalSource(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int ownSignal(BlockState state, BlockGetter level, BlockPos pos) {
+        return state.getValue(POWERED) ? 15 : 0;
+    }
+
+    @Override
+    protected int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return ownSignal(state, level, pos);
+    }
+
+    @Override
+    protected int getDirectSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return ownSignal(state, level, pos);
+    }
+
+    @Override
+    protected boolean shouldRedstoneWireConnectTo(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return direction != null;
     }
 
     // The tick already scheduled keeps its time; the new speed applies from then on.
@@ -64,7 +112,13 @@ public class ClockBlock extends AbstractCubeOutputBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        super.createBlockStateDefinition(builder);
-        builder.add(SPEED);
+        builder.add(FACING, POWERED, SPEED);
+    }
+
+    // Solid blocks around the clock carry its signal, so their neighbors must be notified too.
+    private void updateSurroundings(Level level, BlockPos pos) {
+        for (Direction direction : Direction.values()) {
+            level.updateNeighborsAt(pos.relative(direction), this);
+        }
     }
 }
