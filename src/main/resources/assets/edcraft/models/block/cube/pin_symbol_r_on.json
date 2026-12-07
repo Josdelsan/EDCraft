@@ -2,18 +2,18 @@
   "parent": "minecraft:block/block",
   "textures": {
     "particle": "edcraft:block/cube/casing",
-    "overlay": "edcraft:block/cube/top_rs_off"
+    "overlay": "edcraft:block/cube/symbol_r_on"
   },
   "elements": [
     {
       "from": [
         0,
-        16.01,
+        16.02,
         0
       ],
       "to": [
         16,
-        16.01,
+        16.02,
         16
       ],
       "faces": {

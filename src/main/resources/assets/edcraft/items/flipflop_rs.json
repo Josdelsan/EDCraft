@@ -8,15 +8,15 @@
       },
       {
         "type": "minecraft:model",
+        "model": "edcraft:block/cube/top_symbol_screen"
+      },
+      {
+        "type": "minecraft:model",
         "model": "edcraft:block/cube/back_port_c_off"
       },
       {
         "type": "minecraft:model",
-        "model": "edcraft:block/cube/left_port_s_off"
-      },
-      {
-        "type": "minecraft:model",
-        "model": "edcraft:block/cube/right_port_r_off"
+        "model": "edcraft:block/cube/pin_symbol_c_off"
       },
       {
         "type": "minecraft:model",
@@ -24,7 +24,23 @@
       },
       {
         "type": "minecraft:model",
-        "model": "edcraft:block/cube/top_top_rs_off"
+        "model": "edcraft:block/cube/pin_symbol_q_off"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "edcraft:block/cube/left_port_s_off"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "edcraft:block/cube/pin_symbol_s_off"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "edcraft:block/cube/right_port_r_off"
+      },
+      {
+        "type": "minecraft:model",
+        "model": "edcraft:block/cube/pin_symbol_r_off"
       }
     ]
   }
