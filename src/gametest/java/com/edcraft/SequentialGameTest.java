@@ -252,22 +252,40 @@ public class SequentialGameTest {
 
     @GameTest(maxTicks = 100)
     public void fastestClockDrivesFlipFlopT(GameTestHelper context) {
-        context.setBlock(POS, ModBlocks.FLIPFLOP_T);
-        context.setBlock(POS.east(), Blocks.REDSTONE_BLOCK);
-        context.setBlock(POS.north(), ModBlocks.CLOCK.defaultBlockState().setValue(ClockBlock.SPEED, 0));
+        checkFastestClock(context, POS);
+    }
+
+    // Ticks from different chunks run in another order, which once made the output change too early.
+    @GameTest(maxTicks = 100)
+    public void fastestClockDrivesFlipFlopTAcrossChunks(GameTestHelper context) {
+        // High above the structure, moved to the first block of a chunk so the clock is in the previous one.
+        BlockPos above = POS.above(20);
+        BlockPos flipFlop = above.north(context.absolutePos(above).getZ() & 15);
+        for (BlockPos pos : List.of(flipFlop, flipFlop.north())) {
+            BlockPos absolute = context.absolutePos(pos);
+            context.getLevel().setChunkForced(absolute.getX() >> 4, absolute.getZ() >> 4, true);
+        }
+        context.assertValueEqual(context.absolutePos(flipFlop).getZ() & 15, 0, "flip-flop at the chunk border");
+        context.startSequence().thenIdle(5).thenExecute(() -> checkFastestClock(context, flipFlop));
+    }
+
+    private void checkFastestClock(GameTestHelper context, BlockPos flipFlop) {
+        context.setBlock(flipFlop, ModBlocks.FLIPFLOP_T);
+        context.setBlock(flipFlop.east(), Blocks.REDSTONE_BLOCK);
+        context.setBlock(flipFlop.north(), ModBlocks.CLOCK.defaultBlockState().setValue(ClockBlock.SPEED, 0));
         List<Long> changes = new ArrayList<>();
         boolean[] last = {false};
         context.onEachTick(() -> {
-            boolean powered = context.getBlockState(POS).getValue(BlockStateProperties.POWERED);
+            boolean powered = context.getBlockState(flipFlop).getValue(BlockStateProperties.POWERED);
             if (powered != last[0]) {
                 last[0] = powered;
                 changes.add(context.getTick());
             }
         });
-        context.runAtTickTime(40, () -> {
+        context.runAfterDelay(40, () -> {
             context.assertTrue(changes.size() >= 8, "The flip-flop missed clock edges: " + changes);
             for (int i = 1; i < changes.size(); i++) {
-                context.assertValueEqual(changes.get(i) - changes.get(i - 1), 2L, "output half period");
+                context.assertValueEqual(changes.get(i) - changes.get(i - 1), 2L, "output half period " + changes);
             }
             context.succeed();
         });

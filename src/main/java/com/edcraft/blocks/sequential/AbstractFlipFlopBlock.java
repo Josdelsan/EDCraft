@@ -59,13 +59,18 @@ public abstract class AbstractFlipFlopBlock extends HorizontalDirectionalBlock {
     protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, Orientation orientation,
             boolean movedByPiston) {
         BlockState current = readInputs(level, pos, state);
-        if (current.getValue(CLOCK) && !state.getValue(CLOCK)) {
+        boolean risingEdge = current.getValue(CLOCK) && !state.getValue(CLOCK);
+        if (risingEdge) {
             current = current.setValue(STORED, nextValue(current));
         }
         if (current != state) {
             level.setBlock(pos, current, Block.UPDATE_CLIENTS);
         }
-        scheduleOutput(level, pos, current);
+        // Only on edges: other updates can arrive while the output tick is due but has not run yet,
+        // and the extra tick they would schedule applies the next edge too early.
+        if (risingEdge) {
+            scheduleOutput(level, pos, current);
+        }
     }
 
     // A clock that is already on when the block appears is not an edge.
